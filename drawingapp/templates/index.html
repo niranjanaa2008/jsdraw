@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Drawing App</title>
+    <style>
+        body { text-align: center; font-family: Arial; }
+        canvas { border: 2px solid black; cursor: crosshair; }
+    </style>
+</head>
+<body>
+    <h2>Drawing Application</h2>
+
+    <select id="shape">
+        <option value="line">Line</option>
+        <option value="rectangle">Rectangle</option>
+        <option value="circle">Circle</option>
+    </select>
+    <button onclick="clearCanvas()">Clear</button>
+    <br><br>
+
+    <canvas id="myCanvas" width="600" height="400"></canvas>
+
+    <script>
+        var canvas = document.getElementById("myCanvas");
+        var ctx = canvas.getContext("2d");
+        var startX, startY, endX, endY;
+
+        canvas.addEventListener("mousedown", function(e) {
+            startX = e.offsetX;
+            startY = e.offsetY;
+        });
+
+        canvas.addEventListener("mouseup", function(e) {
+            endX = e.offsetX;
+            endY = e.offsetY;
+            var shape = document.getElementById("shape").value;
+            ctx.beginPath();
+            ctx.lineWidth = 2;
+
+            if (shape == "line") {
+                ctx.moveTo(startX, startY);
+                ctx.lineTo(endX, endY);
+                ctx.stroke();
+            }
+            else if (shape == "rectangle") {
+                ctx.strokeRect(startX, startY, endX - startX, endY - startY);
+            }
+            else if (shape == "circle") {
+                var r = Math.sqrt(Math.pow(endX - startX, 2) + Math.pow(endY - startY, 2));
+                ctx.arc(startX, startY, r, 0, 2 * Math.PI);
+                ctx.stroke();
+            }
+        });
+
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    </script>
+</body>
+</html>
